@@ -116,6 +116,7 @@ export function App({ initialUrl }: AppProps = {}) {
   if (section === 'sandbox' && slug) {
     const mod = getModuleById(slug);
     if (mod) {
+      const sandboxEntity = getEntityBySlug('sandbox', slug);
       pageTitle = `${mod.manifest.title} · Silicon Carbide Imperative`;
       breadcrumbs = [
         { label: 'Home', path: '/' },
@@ -133,6 +134,17 @@ export function App({ initialUrl }: AppProps = {}) {
             }}
           />
           <Breadcrumbs items={breadcrumbs} onNavigate={navigate} />
+          {sandboxEntity?.thumbnail && (
+            <div className="sandbox-cover-wrap">
+              <figure className="detail-cover detail-cover--sandbox">
+                <img
+                  src={sandboxEntity.thumbnail}
+                  alt={mod.manifest.title}
+                  className="detail-cover__img"
+                />
+              </figure>
+            </div>
+          )}
           <div style={{ flex: 1 }}>
             <ModuleShell module={mod} />
           </div>

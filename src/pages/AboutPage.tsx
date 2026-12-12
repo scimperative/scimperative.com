@@ -17,7 +17,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           Their compound, silicon carbide, fraught with difficulty in its creation, exists to handle the most adverse of physical environments that are defined by extreme temperatures, pressures, and voltages where either constituent alone can fail.
         </p>
         <p>
-          I believe the most imperative challenges of the coming decades will emerge at similarly demanding interfaces: where digital intelligence meets biological intelligence, where software encounters real-world friction, and where machines meet humans, reshaping ordinary lives, organisations, and nations.
+          It also reflects the quieter reality of building autonomous systems: the hardest work rarely begins with an algorithm, but with translating an unstructured, shifting world — competing priorities, unspoken assumptions, physical limits, and goals that rarely arrive neatly defined — into something a machine can reliably act on.
+        </p>
+        <p>
+          I believe the most imperative challenges of the coming decades will emerge at similarly demanding interfaces: where digital intelligence meets biological intelligence, where software encounters real-world friction, and where machines meet humans, reshaping industry, ordinary lives, organisations, and nations.
         </p>
         <p>
           <em>Silicon Carbide Imperative</em> is an educational initiative that explores these interfaces from first principles, building intuition by identifying binding constraints: what currently limits a system and what changes once it is addressed.

@@ -32,6 +32,15 @@ export const ThreadHubPage: React.FC<ThreadHubPageProps> = ({
   return (
     <div className="page-container">
       <header className="page-header">
+        {thread.thumbnail && (
+          <figure className="detail-cover">
+            <img
+              src={thread.thumbnail}
+              alt={thread.title}
+              className="detail-cover__img"
+            />
+          </figure>
+        )}
         <h1 className="page-header__title">{thread.title}</h1>
         <p className="page-header__description">{thread.description}</p>
         {thread.tags.length > 0 && (

@@ -8,21 +8,24 @@ interface PillarIndexPageProps {
   onSelectTag: (tag: string) => void;
 }
 
-const PILLAR_META: Record<Pillar, { title: string; description: string }> = {
+const PILLAR_META: Record<Pillar, { title: string; description: string; image: string }> = {
   sandbox: {
     title: 'Sandbox',
     description:
       'Model it. Interactive calculators for testing physical constraints and what-if assumptions.',
+    image: '/images/pillar-sandbox.svg',
   },
   workshop: {
     title: 'Workshop',
     description:
       'Test it. Hands-on measurements that put real hardware against what the model expects.',
+    image: '/images/pillar-workshop.svg',
   },
   library: {
     title: 'Library',
     description:
       'Explain it. Written analysis unpacking the physics, trade-offs, and practical takeaways behind a question.',
+    image: '/images/pillar-library.svg',
   },
 };
 
@@ -36,12 +39,20 @@ export const PillarIndexPage: React.FC<PillarIndexPageProps> = ({
 
   return (
     <div className="page-container">
-      <header className="page-header">
-        <div className="page-header__title-row">
-          <h1 className="page-header__title">{meta.title}</h1>
-          <span className="page-header__count">{entities.length} published</span>
+      <header className="page-header page-header--has-media">
+        <img
+          src={meta.image}
+          alt=""
+          aria-hidden="true"
+          className="page-header__media"
+        />
+        <div className="page-header__content">
+          <div className="page-header__title-row">
+            <h1 className="page-header__title">{meta.title}</h1>
+            <span className="page-header__count">{entities.length} published</span>
+          </div>
+          <p className="page-header__description">{meta.description}</p>
         </div>
-        <p className="page-header__description">{meta.description}</p>
       </header>
 
       <section className="cards-grid">

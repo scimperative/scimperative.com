@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <defs>
+    <radialGradient id="g-threads" cx="80%" cy="55%" r="65%">
+      <stop offset="0%" stop-color="#B97FED" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#B97FED" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="280" fill="url(#g-threads)"/>
+  <!-- Subtle connection lines -->
+  <g stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.25">
+    <line x1="190" y1="60" x2="290" y2="115"/>
+    <line x1="290" y1="115" x2="405" y2="70"/>
+    <line x1="290" y1="115" x2="365" y2="195"/>
+    <line x1="290" y1="115" x2="215" y2="195"/>
+    <line x1="405" y1="70" x2="445" y2="155"/>
+    <line x1="365" y1="195" x2="445" y2="155"/>
+    <line x1="215" y1="195" x2="365" y2="195"/>
+    <line x1="190" y1="60" x2="305" y2="32"/>
+    <line x1="305" y1="32" x2="405" y2="70"/>
+    <line x1="215" y1="195" x2="270" y2="255"/>
+    <line x1="365" y1="195" x2="270" y2="255"/>
+  </g>
+  <!-- Highlighted primary edges -->
+  <g stroke="#B97FED" stroke-opacity="0.7" stroke-width="1.6">
+    <line x1="290" y1="115" x2="405" y2="70"/>
+    <line x1="290" y1="115" x2="365" y2="195"/>
+    <line x1="405" y1="70" x2="365" y2="195"/>
+  </g>
+  <!-- Outer orbital ring -->
+  <circle cx="330" cy="140" r="112" stroke="#94A3B8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6"/>
+  <!-- Nodes -->
+  <circle cx="190" cy="60" r="4" fill="#94A3B8" fill-opacity="0.7"/>
+  <circle cx="305" cy="32" r="3.5" fill="#94A3B8" fill-opacity="0.6"/>
+  <circle cx="445" cy="155" r="4" fill="#94A3B8" fill-opacity="0.7"/>
+  <circle cx="215" cy="195" r="4.5" fill="#94A3B8" fill-opacity="0.75"/>
+  <circle cx="270" cy="255" r="3.5" fill="#94A3B8" fill-opacity="0.55"/>
+  <!-- Pillar-linked accent nodes -->
+  <circle cx="290" cy="115" r="11" fill="#B97FED" fill-opacity="0.16" stroke="#B97FED" stroke-width="1.6"/>
+  <circle cx="290" cy="115" r="4" fill="#B97FED"/>
+  <circle cx="405" cy="70" r="8" fill="#B97FED" fill-opacity="0.12" stroke="#B97FED" stroke-width="1.4"/>
+  <circle cx="405" cy="70" r="3" fill="#B97FED"/>
+  <circle cx="365" cy="195" r="8" fill="#B97FED" fill-opacity="0.12" stroke="#B97FED" stroke-width="1.4"/>
+  <circle cx="365" cy="195" r="3" fill="#B97FED"/>
+</svg>

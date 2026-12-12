@@ -21,6 +21,15 @@ export const EntityDetailHeader: React.FC<EntityDetailHeaderProps> = ({
 
   return (
     <header className="entity-detail-header">
+      {entity.thumbnail && (
+        <figure className="detail-cover">
+          <img
+            src={entity.thumbnail}
+            alt={entity.title}
+            className="detail-cover__img"
+          />
+        </figure>
+      )}
       <h1 className="entity-detail-header__title">{entity.title}</h1>
 
       <div className="entity-detail-header__meta">

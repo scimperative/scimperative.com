@@ -1017,3 +1017,162 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 2px;
   padding: 0 2px;
 }
+
+/* ─── Blended Pillar & Card Imagery (Preview) ─── */
+
+.pillar-card--has-media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pillar-card__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.55;
+  transform: scale(1.0);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.6) 46%, rgba(0, 0, 0, 0.08) 78%, transparent 100%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.6) 46%, rgba(0, 0, 0, 0.08) 78%, transparent 100%);
+  transition: opacity 0.28s ease, transform 0.35s ease;
+}
+
+.pillar-card--has-media:hover .pillar-card__media {
+  opacity: 0.92;
+  transform: scale(1.04);
+}
+
+.pillar-card__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pillar Index Header Backdrop */
+.page-header--has-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--border-subtle, var(--border));
+  background: var(--bg-surface);
+  isolation: isolate;
+}
+
+.page-header__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+}
+
+.page-header__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Entry & Thread Card Blended Covers */
+.entity-chip--has-media,
+.thread-card--has-media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.entity-chip__media,
+.thread-card__media {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 66%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.24;
+  filter: saturate(0.82) blur(0.4px);
+  transform: scale(1.03);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse 92% 100% at 90% 48%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.42) 52%, transparent 86%);
+  mask-image: radial-gradient(ellipse 92% 100% at 90% 48%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.42) 52%, transparent 86%);
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.32s ease;
+}
+
+.entity-chip--has-media:hover .entity-chip__media,
+.thread-card--has-media:hover .thread-card__media {
+  opacity: 0.4;
+  filter: saturate(1) blur(0px);
+  transform: scale(1.06);
+}
+
+.entity-chip__body,
+.thread-card__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pillar-card__media {
+    opacity: 0.72;
+  }
+  .pillar-card--has-media:hover .pillar-card__media {
+    opacity: 1;
+  }
+  .page-header__media {
+    opacity: 0.85;
+  }
+  .entity-chip__media,
+  .thread-card__media {
+    opacity: 0.26;
+    filter: saturate(0.85) blur(0.4px);
+  }
+  .entity-chip--has-media:hover .entity-chip__media,
+  .thread-card--has-media:hover .thread-card__media {
+    opacity: 0.42;
+    filter: saturate(1) blur(0px);
+  }
+}
+
+/* ─── Detail Page Full Cover Banner ─── */
+.detail-cover {
+  margin: 0 0 1.35rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-cover__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sandbox-cover-wrap {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+  box-sizing: border-box;
+}
+
+.detail-cover--sandbox {
+  margin-bottom: 0;
+}

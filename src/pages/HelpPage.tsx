@@ -87,7 +87,7 @@ export function HelpPage({ onNavigate }: HelpPageProps) {
               <strong>Pillar</strong>: <code>SBX</code> (Sandbox), <code>WKS</code> (Workshop), or <code>LIB</code> (Library).
             </li>
             <li>
-              <strong>Type</strong>: <code>MOD</code> (Interactive Model), <code>EXP</code> (Hardware Experiment), <code>NTE</code> (Research Note), <code>STD</code> (Standard / Reference), or <code>RPT</code> (Report).
+              <strong>Type</strong>: <code>MOD</code> (Interactive Model), <code>EXP</code> (Hardware Experiment), <code>NTE</code> (Research Note), <code>STD</code> (Study), or <code>RPT</code> (Report).
             </li>
             <li>
               <strong>Number</strong>: A three-digit sequence number within that pillar and type (<code>001</code>, <code>002</code>, …).

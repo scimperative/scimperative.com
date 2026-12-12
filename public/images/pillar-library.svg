@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <defs>
+    <radialGradient id="g-library" cx="78%" cy="52%" r="65%">
+      <stop offset="0%" stop-color="#B97FED" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#B97FED" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="280" fill="url(#g-library)"/>
+  <!-- Stacked geometric folios / sheets -->
+  <rect x="228" y="34" width="168" height="208" rx="10" transform="rotate(-6 228 34)"
+        stroke="#94A3B8" stroke-opacity="0.34" stroke-width="1.3" fill="#94A3B8" fill-opacity="0.03"/>
+  <rect x="256" y="42" width="168" height="208" rx="10" transform="rotate(3 256 42)"
+        stroke="#94A3B8" stroke-opacity="0.48" stroke-width="1.3" fill="#94A3B8" fill-opacity="0.04"/>
+  <!-- Front folio -->
+  <rect x="242" y="38" width="168" height="206" rx="10"
+        fill="#B97FED" fill-opacity="0.05" stroke="#B97FED" stroke-opacity="0.68" stroke-width="1.6"/>
+  <!-- Typography / structural rules -->
+  <g stroke-linecap="round">
+    <line x1="266" y1="74" x2="344" y2="74" stroke="#B97FED" stroke-width="2.4"/>
+    <line x1="266" y1="92" x2="386" y2="92" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <line x1="266" y1="112" x2="372" y2="112" stroke="#94A3B8" stroke-opacity="0.4" stroke-width="1.5"/>
+    <line x1="266" y1="132" x2="384" y2="132" stroke="#94A3B8" stroke-opacity="0.38" stroke-width="1.5"/>
+    <!-- Embedded mini chart block -->
+    <rect x="266" y="152" width="120" height="44" rx="6" fill="#B97FED" fill-opacity="0.08" stroke="#B97FED" stroke-opacity="0.38" stroke-width="1"/>
+    <path d="M276 186 Q304 182 326 170 T376 158" stroke="#B97FED" stroke-width="1.8" fill="none"/>
+    <line x1="266" y1="214" x2="340" y2="214" stroke="#94A3B8" stroke-opacity="0.38" stroke-width="1.5"/>
+  </g>
+</svg>

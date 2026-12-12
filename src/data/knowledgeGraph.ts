@@ -8,6 +8,7 @@ export interface Thread {
   description: string;
   tags: string[];
   featured?: boolean;
+  thumbnail?: string;
 }
 
 export interface Entity {
@@ -24,6 +25,7 @@ export interface Entity {
   summary: string;
   externalUrl?: string;
   sandboxModuleId?: string;
+  thumbnail?: string;
   workshopDetails?: {
     prediction: string;
     measured: string;
@@ -52,6 +54,7 @@ export const THREADS: readonly Thread[] = [
       'First-principles thermal rejection, solar power budgets, and radiation constraints for space-based compute.',
     tags: ['orbital', 'thermal', 'solar', 'radiators', 'power-budget'],
     featured: true,
+    thumbnail: '/images/covers/thd-orbital-compute.jpeg',
   },
   {
     id: 'THD-EDGE-COST',
@@ -61,6 +64,7 @@ export const THREADS: readonly Thread[] = [
       'Hands-on hardware measurements, thermal envelopes, and real-world throughput limits for edge inference.',
     tags: ['edge', 'computer-vision', 'hailo-8l', 'raspberry-pi'],
     featured: true,
+    thumbnail: '/images/covers/thd-edge-cost.jpeg',
   },
   {
     id: 'THD-INTELLIGENCE-PHYSICAL',
@@ -70,6 +74,7 @@ export const THREADS: readonly Thread[] = [
       'Bandwidth, hardware resilience, and the physical boundaries governing intelligent systems.',
     tags: ['radiation', 'llm', 'reliability', 'bandwidth'],
     featured: true,
+    thumbnail: '/images/covers/thd-intelligence-physical.jpeg',
   },
 ];
 
@@ -89,6 +94,7 @@ export const ENTITIES: readonly Entity[] = [
       'One Raspberry Pi 5 with the AI HAT+ (Hailo-8L, 13 TOPS): strong for CNN vision (~100 FPS), Whisper-tiny runs on the HAT (~0.19 RTF), and LLMs are unsupported on the 8L chip (running on CPU at 14.3 tok/s).',
     externalUrl:
       'https://github.com/scimperative/workshop/tree/main/01-hailo-expectation-calibration',
+    thumbnail: '/images/covers/wks-exp-001.jpeg',
     workshopDetails: {
       prediction:
         'YOLOv8n 99 FPS end-to-end, limited by the host CPU; Llama-3.2-1B on CPU 11 tok/s',
@@ -111,6 +117,7 @@ export const ENTITIES: readonly Entity[] = [
     summary:
       'Interactive radiative heat-rejection model for orbital compute payloads, balancing radiator area, emissivity, sink temperature, and waste heat.',
     sandboxModuleId: 'orbital-thermal-limits',
+    thumbnail: '/images/covers/sbx-mod-001.jpeg',
   },
   {
     id: 'SBX-MOD-002',
@@ -126,6 +133,7 @@ export const ENTITIES: readonly Entity[] = [
     summary:
       'Orbital solar collection and eclipse duty-cycle calculator comparing space-based irradiance against terrestrial baselines.',
     sandboxModuleId: 'solar-power-budget',
+    thumbnail: '/images/covers/sbx-mod-002.jpeg',
   },
   {
     id: 'SBX-MOD-003',
@@ -141,6 +149,7 @@ export const ENTITIES: readonly Entity[] = [
     summary:
       'Interactive model exploring single-event upset (SEU) bitflip rates and numerical sensitivity in quantized neural network weights.',
     sandboxModuleId: 'llm-bitflip-resilience',
+    thumbnail: '/images/covers/sbx-mod-003.jpeg',
   },
   {
     id: 'LIB-STD-002',
@@ -157,6 +166,7 @@ export const ENTITIES: readonly Entity[] = [
       "Testing the solar energy multiplier and satellite power budget in Google's Project Suncatcher paper.",
     externalUrl:
       'https://scimperative.substack.com/p/does-orbit-really-give-you-8x-more',
+    thumbnail: '/images/covers/lib-std-002.jpeg',
   },
   {
     id: 'LIB-NTE-003',
@@ -173,6 +183,7 @@ export const ENTITIES: readonly Entity[] = [
       'Quantifying the duty-cycle and battery-mass penalty imposed by orbital eclipse periods on continuous compute payloads.',
     externalUrl:
       'https://scimperative.substack.com/p/what-an-eclipse-costs-a-solar-array',
+    thumbnail: '/images/covers/lib-nte-003.jpeg',
   },
   {
     id: 'LIB-NTE-004',
@@ -189,6 +200,7 @@ export const ENTITIES: readonly Entity[] = [
       'Ten years ago, Sam Altman and Elon Musk discussed the future of intelligence. Musk’s answer to the AI bandwidth and control problem was a neural link. What’s happened since?',
     externalUrl:
       'https://scimperative.substack.com/p/what-happened-to-elons-brain-bandwidth',
+    thumbnail: '/images/covers/lib-nte-004.jpeg',
   },
   {
     id: 'LIB-STD-001',
@@ -205,6 +217,7 @@ export const ENTITIES: readonly Entity[] = [
       'Identifying the specific radiator-area-to-power ratio that governs whether orbital AI compute can close its thermal budget.',
     externalUrl:
       'https://scimperative.substack.com/p/the-keystone-parameter-of-deployed',
+    thumbnail: '/images/covers/lib-std-001.jpeg',
   },
   {
     id: 'LIB-NTE-002',
@@ -221,6 +234,7 @@ export const ENTITIES: readonly Entity[] = [
       'How first-principles physics models are structured in the Silicon Carbide Imperative Sandbox, using orbital thermal rejection as the reference case.',
     externalUrl:
       'https://scimperative.substack.com/p/physics-based-sandbox-architecture',
+    thumbnail: '/images/covers/lib-nte-002.jpeg',
   },
   {
     id: 'LIB-NTE-001',
@@ -237,6 +251,7 @@ export const ENTITIES: readonly Entity[] = [
       'Why radiative heat rejection in vacuum scales with the fourth power of temperature and creates an unforgiving area bottleneck.',
     externalUrl:
       'https://scimperative.substack.com/p/one-reason-cooling-ai-in-orbit-is',
+    thumbnail: '/images/covers/lib-nte-001.jpeg',
   },
   {
     id: 'LIB-NTE-005',
@@ -252,6 +267,7 @@ export const ENTITIES: readonly Entity[] = [
     summary:
       'An attempt at developing Universe Sandbox for the artificial intelligence industry.',
     externalUrl: 'https://scimperative.substack.com/p/sandbox',
+    thumbnail: '/images/covers/lib-nte-005.jpeg',
   },
 ];
 

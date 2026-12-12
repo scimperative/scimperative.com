@@ -23,9 +23,19 @@ export const EntityChip: React.FC<EntityChipProps> = ({
 }) => {
   const thread = getThreadById(entity.thread_id);
   const entityUrl = getEntityUrl(entity);
+  const hasThumb = Boolean(entity.thumbnail);
 
   return (
-    <article className="entity-chip">
+    <article className={`entity-chip${hasThumb ? ' entity-chip--has-media entity-chip--custom-media' : ''}`}>
+      {hasThumb && (
+        <img
+          src={entity.thumbnail}
+          alt=""
+          aria-hidden="true"
+          className="entity-chip__media"
+        />
+      )}
+      <div className="entity-chip__body">
       <a
         href={entityUrl}
         className="entity-chip__title"
@@ -94,6 +104,7 @@ export const EntityChip: React.FC<EntityChipProps> = ({
           })}
         </div>
       )}
+      </div>
     </article>
   );
 };

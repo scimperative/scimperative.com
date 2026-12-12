@@ -12,6 +12,7 @@ const PILLARS = [
     description:
       'Core questions and investigation themes connecting models, measurements, and analysis.',
     path: '/threads/',
+    image: '/images/pillar-threads.svg',
   },
   {
     title: 'Sandbox',
@@ -19,6 +20,7 @@ const PILLARS = [
     description:
       'Interactive calculators for testing physical constraints and what-if assumptions.',
     path: '/sandbox/',
+    image: '/images/pillar-sandbox.svg',
   },
   {
     title: 'Workshop',
@@ -26,6 +28,7 @@ const PILLARS = [
     description:
       'Hands-on measurements that put real hardware against what the model expects.',
     path: '/workshop/',
+    image: '/images/pillar-workshop.svg',
   },
   {
     title: 'Library',
@@ -33,6 +36,7 @@ const PILLARS = [
     description:
       'Written analysis unpacking the physics, trade-offs, and practical takeaways behind a question.',
     path: '/library/',
+    image: '/images/pillar-library.svg',
   },
 ];
 
@@ -61,15 +65,38 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <a
               key={pillar.path}
               href={pillar.path}
-              className="pillar-card"
+              className="pillar-card pillar-card--has-media"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate(pillar.path);
               }}
             >
-              <div className="pillar-card__title">{pillar.title}</div>
-              <div className="pillar-card__tagline">{pillar.tagline}</div>
-              <p className="pillar-card__description">{pillar.description}</p>
+              {pillar.image ? (
+                <img
+                  src={pillar.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="pillar-card__media"
+                />
+              ) : (
+                <picture>
+                  <source
+                    srcSet="/silicon_carbide_logo_dark.png"
+                    media="(prefers-color-scheme: dark)"
+                  />
+                  <img
+                    src="/silicon_carbide_logo_light.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="pillar-card__media pillar-card__media--emblem"
+                  />
+                </picture>
+              )}
+              <div className="pillar-card__content">
+                <div className="pillar-card__title">{pillar.title}</div>
+                <div className="pillar-card__tagline">{pillar.tagline}</div>
+                <p className="pillar-card__description">{pillar.description}</p>
+              </div>
             </a>
           ))}
         </div>

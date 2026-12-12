@@ -29,8 +29,19 @@ export const ThreadCard: React.FC<ThreadCardProps> = ({
     .filter(Boolean)
     .join(' · ');
 
+  const hasThumb = Boolean(thread.thumbnail);
+
   return (
-    <article className="thread-card">
+    <article className={`thread-card${hasThumb ? ' thread-card--has-media' : ''}`}>
+      {hasThumb && (
+        <img
+          src={thread.thumbnail}
+          alt=""
+          aria-hidden="true"
+          className="thread-card__media"
+        />
+      )}
+      <div className="thread-card__body">
       <a
         href={`/threads/${thread.slug}/`}
         className="thread-card__title"
@@ -62,6 +73,7 @@ export const ThreadCard: React.FC<ThreadCardProps> = ({
           ))}
         </div>
       )}
+      </div>
     </article>
   );
 };
