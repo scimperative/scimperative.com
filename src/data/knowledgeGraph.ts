@@ -153,6 +153,23 @@ export const ENTITIES: readonly Entity[] = [
     thumbnail: '/images/covers/sbx-mod-003.jpeg',
   },
   {
+    id: 'LIB-NTE-006',
+    slug: 'can-spacex-buy-its-way-past-the-turbine-queue',
+    title: 'Can SpaceX Buy Its Way Past the Turbine Queue?',
+    date: '2026-12-13',
+    pillar: 'library',
+    type: 'NTE',
+    thread_id: 'THD-INTELLIGENCE-PHYSICAL',
+    tags: ['power-budget', 'thermal'],
+    links: [],
+    status: 'published',
+    summary:
+      'Single-crystal blades depend on process knowledge that takes years to build, and money can only take you so far to speed this up.',
+    externalUrl:
+      'https://scimperative.substack.com/p/can-spacex-buy-its-way-past-the-turbine',
+    thumbnail: '/images/covers/lib-nte-006.jpeg',
+  },
+  {
     id: 'LIB-STD-002',
     slug: 'does-orbit-give-8x-more-solar-energy',
     title: 'Does Orbit Really Give You 8x More Solar Energy Than the Ground?',
