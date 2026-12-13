@@ -100,7 +100,8 @@ export const ENTITIES: readonly Entity[] = [
         'YOLOv8n 99 FPS end-to-end, limited by the host CPU; Llama-3.2-1B on CPU 11 tok/s',
       measured:
         'YOLOv8n 100.6 FPS end-to-end (107.4 model-only, 7.2% of rated TOPS), Whisper-tiny on HAT (~0.19 RTF on 3 test clips), Llama-3.2-1B on CPU 14.3 tok/s',
-      gap: 'FPS within 2%; bottleneck call wrong (host CPU predicted, NPU-side measured); LLM speed +30%',
+      gap:
+        'FPS within 2%; bottleneck call wrong (host CPU predicted, NPU-side measured); LLM speed +30%',
     },
   },
   {
@@ -112,7 +113,7 @@ export const ENTITIES: readonly Entity[] = [
     type: 'MOD',
     thread_id: 'THD-ORBITAL-COMPUTE',
     tags: ['orbital', 'thermal', 'radiators'],
-    links: ['LIB-STD-001', 'LIB-NTE-001', 'LIB-NTE-002'],
+    links: ['LIB-STD-001', 'LIB-NTE-002', 'LIB-NTE-003'],
     status: 'published',
     summary:
       'Interactive radiative heat-rejection model for orbital compute payloads, balancing radiator area, emissivity, sink temperature, and waste heat.',
@@ -128,7 +129,7 @@ export const ENTITIES: readonly Entity[] = [
     type: 'MOD',
     thread_id: 'THD-ORBITAL-COMPUTE',
     tags: ['orbital', 'solar', 'power-budget'],
-    links: ['LIB-STD-002', 'LIB-NTE-003'],
+    links: ['LIB-STD-002', 'LIB-NTE-005'],
     status: 'published',
     summary:
       'Orbital solar collection and eclipse duty-cycle calculator comparing space-based irradiance against terrestrial baselines.',
@@ -144,7 +145,7 @@ export const ENTITIES: readonly Entity[] = [
     type: 'MOD',
     thread_id: 'THD-INTELLIGENCE-PHYSICAL',
     tags: ['radiation', 'llm', 'reliability'],
-    links: ['LIB-NTE-005'],
+    links: ['LIB-NTE-001'],
     status: 'published',
     summary:
       'Interactive model exploring single-event upset (SEU) bitflip rates and numerical sensitivity in quantized neural network weights.',
@@ -163,13 +164,13 @@ export const ENTITIES: readonly Entity[] = [
     links: ['SBX-MOD-002'],
     status: 'published',
     summary:
-      "Testing the solar energy multiplier and satellite power budget in Google's Project Suncatcher paper.",
+      'Stress-testing Google’s orbital solar claims against desert baselines, heat, and five-year degradation.',
     externalUrl:
       'https://scimperative.substack.com/p/does-orbit-really-give-you-8x-more',
     thumbnail: '/images/covers/lib-std-002.jpeg',
   },
   {
-    id: 'LIB-NTE-003',
+    id: 'LIB-NTE-005',
     slug: 'what-an-eclipse-costs-a-solar-array',
     title: 'What An Eclipse Costs a Solar Array',
     date: '2026-10-28',
@@ -180,10 +181,10 @@ export const ENTITIES: readonly Entity[] = [
     links: ['SBX-MOD-002'],
     status: 'published',
     summary:
-      'Quantifying the duty-cycle and battery-mass penalty imposed by orbital eclipse periods on continuous compute payloads.',
+      'Why “nearly doubles” is a stretch for Low Earth Orbit solar arrays when comparing continuously illuminated orbits to those with a day/night cycle.',
     externalUrl:
       'https://scimperative.substack.com/p/what-an-eclipse-costs-a-solar-array',
-    thumbnail: '/images/covers/lib-nte-003.jpeg',
+    thumbnail: '/images/covers/lib-nte-005.jpeg',
   },
   {
     id: 'LIB-NTE-004',
@@ -214,13 +215,13 @@ export const ENTITIES: readonly Entity[] = [
     links: ['SBX-MOD-001'],
     status: 'published',
     summary:
-      'Identifying the specific radiator-area-to-power ratio that governs whether orbital AI compute can close its thermal budget.',
+      'A first-principles thermal audit of orbital data centre claims and why radiator temperature is a crucial scalability factor.',
     externalUrl:
       'https://scimperative.substack.com/p/the-keystone-parameter-of-deployed',
     thumbnail: '/images/covers/lib-std-001.jpeg',
   },
   {
-    id: 'LIB-NTE-002',
+    id: 'LIB-NTE-003',
     slug: 'physics-based-sandbox-architecture',
     title: 'Physics-Based Sandbox Architecture and Orbital Compute Thermal Rejection Limits',
     date: '2026-10-23',
@@ -231,13 +232,13 @@ export const ENTITIES: readonly Entity[] = [
     links: ['SBX-MOD-001'],
     status: 'published',
     summary:
-      'How first-principles physics models are structured in the Silicon Carbide Imperative Sandbox, using orbital thermal rejection as the reference case.',
+      'A zero-backend physics engine and first-principles thermal reality check for space-based AI.',
     externalUrl:
       'https://scimperative.substack.com/p/physics-based-sandbox-architecture',
-    thumbnail: '/images/covers/lib-nte-002.jpeg',
+    thumbnail: '/images/covers/lib-nte-003.jpeg',
   },
   {
-    id: 'LIB-NTE-001',
+    id: 'LIB-NTE-002',
     slug: 'one-reason-cooling-ai-in-orbit-is-harder',
     title: 'One Reason Cooling AI in Orbit is Harder Than You Thought',
     date: '2026-10-23',
@@ -248,26 +249,27 @@ export const ENTITIES: readonly Entity[] = [
     links: ['SBX-MOD-001'],
     status: 'published',
     summary:
-      'Why radiative heat rejection in vacuum scales with the fourth power of temperature and creates an unforgiving area bottleneck.',
+      'Radiators get the headlines, but pushing coolant through a spacecraft scales painful power costs.',
     externalUrl:
       'https://scimperative.substack.com/p/one-reason-cooling-ai-in-orbit-is',
-    thumbnail: '/images/covers/lib-nte-001.jpeg',
+    thumbnail: '/images/covers/lib-nte-002.jpeg',
   },
   {
-    id: 'LIB-NTE-005',
+    id: 'LIB-NTE-001',
     slug: 'sandbox-manifesto',
     title: 'Sandbox',
-    date: '2026-10-20',
+    date: '2026-10-23',
     pillar: 'library',
     type: 'NTE',
     thread_id: 'THD-INTELLIGENCE-PHYSICAL',
     tags: ['sandbox', 'simulation', 'intelligence'],
-    links: ['SBX-MOD-003'],
+    links: ['SBX-MOD-001'],
     status: 'published',
     summary:
       'An attempt at developing Universe Sandbox for the artificial intelligence industry.',
-    externalUrl: 'https://scimperative.substack.com/p/sandbox',
-    thumbnail: '/images/covers/lib-nte-005.jpeg',
+    externalUrl:
+      'https://scimperative.substack.com/p/sandbox',
+    thumbnail: '/images/covers/lib-nte-001.jpeg',
   },
 ];
 
