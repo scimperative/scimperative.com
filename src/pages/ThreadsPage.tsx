@@ -1,6 +1,11 @@
 import React from 'react';
 import { THREADS } from '../data/knowledgeGraph';
 import { ThreadCard } from '../components/ThreadCard';
+import {
+  CollectionToolbar,
+  Pagination,
+  useCollectionControls,
+} from '../components/CollectionControls';
 
 interface ThreadsPageProps {
   onNavigate: (path: string) => void;
@@ -11,6 +16,8 @@ export const ThreadsPage: React.FC<ThreadsPageProps> = ({
   onNavigate,
   onSelectTag,
 }) => {
+  const controls = useCollectionControls(THREADS, { hasDate: false });
+
   return (
     <div className="page-container">
       <header className="page-header page-header--has-media">
@@ -28,8 +35,21 @@ export const ThreadsPage: React.FC<ThreadsPageProps> = ({
         </div>
       </header>
 
+      <CollectionToolbar
+        sort={controls.sort}
+        onSortChange={controls.setSort}
+        selectedTag={controls.selectedTag}
+        onTagChange={controls.setSelectedTag}
+        availableTags={controls.availableTags}
+        pageSize={controls.pageSize}
+        onPageSizeChange={controls.setPageSize}
+        page={controls.page}
+        totalItems={controls.totalItems}
+        hasDate={controls.hasDate}
+      />
+
       <section className="cards-grid">
-        {THREADS.map((thread) => (
+        {controls.paginatedItems.map((thread) => (
           <ThreadCard
             key={thread.id}
             thread={thread}
@@ -38,6 +58,12 @@ export const ThreadsPage: React.FC<ThreadsPageProps> = ({
           />
         ))}
       </section>
+
+      <Pagination
+        page={controls.page}
+        totalPages={controls.totalPages}
+        onPageChange={controls.setPage}
+      />
     </div>
   );
 };

@@ -38,6 +38,8 @@ export const ThreadCard: React.FC<ThreadCardProps> = ({
           src={thread.thumbnail}
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="thread-card__media"
         />
       )}

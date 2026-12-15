@@ -32,6 +32,8 @@ export const EntityChip: React.FC<EntityChipProps> = ({
           src={entity.thumbnail}
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="entity-chip__media"
         />
       )}

@@ -1,6 +1,11 @@
 import React from 'react';
 import { type Pillar, getEntitiesByPillar } from '../data/knowledgeGraph';
 import { EntityChip } from '../components/EntityChip';
+import {
+  CollectionToolbar,
+  Pagination,
+  useCollectionControls,
+} from '../components/CollectionControls';
 
 interface PillarIndexPageProps {
   pillar: Pillar;
@@ -36,6 +41,7 @@ export const PillarIndexPage: React.FC<PillarIndexPageProps> = ({
 }) => {
   const meta = PILLAR_META[pillar];
   const entities = getEntitiesByPillar(pillar);
+  const controls = useCollectionControls(entities, { hasDate: true });
 
   return (
     <div className="page-container">
@@ -55,8 +61,25 @@ export const PillarIndexPage: React.FC<PillarIndexPageProps> = ({
         </div>
       </header>
 
+      <CollectionToolbar
+        sort={controls.sort}
+        onSortChange={controls.setSort}
+        selectedTag={controls.selectedTag}
+        onTagChange={controls.setSelectedTag}
+        availableTags={controls.availableTags}
+        dateFrom={controls.dateFrom}
+        dateTo={controls.dateTo}
+        onDateFromChange={controls.setDateFrom}
+        onDateToChange={controls.setDateTo}
+        pageSize={controls.pageSize}
+        onPageSizeChange={controls.setPageSize}
+        page={controls.page}
+        totalItems={controls.totalItems}
+        hasDate={controls.hasDate}
+      />
+
       <section className="cards-grid">
-        {entities.map((entity) => (
+        {controls.paginatedItems.map((entity) => (
           <EntityChip
             key={entity.id}
             entity={entity}
@@ -65,6 +88,12 @@ export const PillarIndexPage: React.FC<PillarIndexPageProps> = ({
           />
         ))}
       </section>
+
+      <Pagination
+        page={controls.page}
+        totalPages={controls.totalPages}
+        onPageChange={controls.setPage}
+      />
     </div>
   );
 };
